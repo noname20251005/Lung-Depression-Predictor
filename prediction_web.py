@@ -11,13 +11,22 @@ model = joblib.load("model/best_model_xgb.pkl")  # 你保存好的模型
 preprocessor = model.named_steps["pre"]
 clf = model.named_steps["clf"]
 
+# 提取数值特征列名
+numerical_cols = preprocessor.transformers_[0][2]  # 第0个transformer是"num"，第2个元素是特征列名
 
-# 获取变量名
-numerical_cols = ["Age", "ADL_Limitations"]
-categorical_cols = ["Gender", "SelfRatedHealth", "ReportedPsychIssue", "ExerciseFreq", "Vision", "EmployerInsurance"]
+# 提取类别特征列名
+categorical_cols = preprocessor.transformers_[1][2]  # 第1个transformer是"cat"
 
-cat_feature_names = preprocessor.named_transformers_["cat"].get_feature_names_out(categorical_cols)
+# 生成最终特征名（无需手动传入categorical_cols，避免不匹配）
+cat_feature_names = preprocessor.named_transformers_["cat"].get_feature_names_out()
 final_feature_names = numerical_cols + list(cat_feature_names)
+#
+# # 获取变量名
+# numerical_cols = ["Age", "ADL_Limitations"]
+# categorical_cols = ["Gender", "SelfRatedHealth", "ReportedPsychIssue", "ExerciseFreq", "Vision", "EmployerInsurance"]
+#
+# cat_feature_names = preprocessor.named_transformers_["cat"].get_feature_names_out(categorical_cols)
+# final_feature_names = numerical_cols + list(cat_feature_names)
 
 # ========== 2. 页面设置 ==========
 st.set_page_config(page_title="Depression Risk Predictor for Lung Patients", layout="centered")
@@ -46,8 +55,8 @@ if st.button("🔍 Predict Depression Risk"):
         "ADL_Limitations": adl,
         "ReportedPsychIssue": psych,
         "ExerciseFreq": exercise,
-        "EmployerInsurance": employment,
-        "Vision": vision
+        "Vision": vision,
+        "EmployerInsurance": employment
     }])
 
     # ========== 5. 预处理 ==========
