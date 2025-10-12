@@ -29,10 +29,10 @@ final_feature_names = numerical_cols + list(cat_feature_names)
 # final_feature_names = numerical_cols + list(cat_feature_names)
 
 # ========== 2. 页面设置 ==========
-st.set_page_config(page_title="Depression Risk Predictor for Lung Patients", layout="centered")
-st.title("🧠 Depression Risk Prediction in People with Lung Disease")
+st.set_page_config(page_title="Depression Risk Predictor for Lung Patients (except Asthma)", layout="centered")
+st.title("🧠 Depression Risk Prediction in People with Lung Disease (except Asthma)")
 st.markdown(
-    "This is a depression risk assessment tool designed specifically for **lung disease patients aged 45–85**. "
+    "This is a depression risk assessment tool designed specifically for **lung disease patients (except asthma) aged 45–85**. "
     "By entering basic information like gender, age, and health status, you can quickly get an estimated probability of depression "
     "through our machine learning model—ideal for convenient health monitoring."
 )
